@@ -19,8 +19,6 @@
 
 ## 安裝與使用
 
-無依賴，`edition = "2024"`，單一 crate。識別詞以英文（便於輸入與工具鏈），術語原文保留在文件註解與測試訊息中。
-
 ```shell
 cargo build
 cargo test
