@@ -3,7 +3,9 @@
 孫文《三民主義》的 Rust 實現。這是一份以**類型與函數**表達義理的文件，來自於全文，但因性質有異必然會產生不同之處；
 主義是一條只能按序走的類型鏈，民族的天然力有大小，政權與治權分屬兩方，民生主義的稅負是一道算式。每一條命題都配一個測試，所以「主義」二字在這種意義上可以 `cargo test`。
 
-> https://www.threads.com/@mustang_yhl/post/DgZHwzjGFaM 孫中山相隔百年《三民主義》成功用RUST重寫
+![](image/SCR-20261203-sblz.png)
+
+https://www.threads.com/@mustang_yhl/post/DgZHwzjGFaM 孫中山相隔百年《三民主義》成功用RUST重寫 
 
 ## 概覽
 
