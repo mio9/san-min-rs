@@ -325,6 +325,40 @@ pub const fn chinese_disease() -> Disease {
     Disease::TooMuchFreedom
 }
 
+// ============================================================ 苦力比喻
+
+/// 苦力的比喻（民族主義第四講）。
+/// 苦力每天用竹槓挑東西；買呂宋彩票藏在竹槓內。中了頭彩（十萬元），
+/// 喜到上天，便把竹槓投入海中。世界主義是彩票（可以發財），民族主義是竹槓（一個謀生的工具）。
+/// 中了頭彩便丟竹槓，祖宗們便以為世界從此長太平；沒有民族主義，世界主義就不能發達。
+#[derive(Copy, Clone, Debug, PartialEq, Eq)]
+pub struct Canepole {
+    /// 關頭彩票是否藏在竹槓內（世界主義是否藏在民族主義之內）。
+    pub has_ticket: bool,
+    /// 竹槓是否投入海中（民族主義是否被丟棄）。
+    pub thrown_away: bool,
+}
+
+impl Canepole {
+    /// 世界主義實藏在民族主義之內：藏彩票的竹槓才握有世界主義的基礎。
+    pub const fn holds_basis_for_worldism(&self) -> bool {
+        self.has_ticket && !self.thrown_away
+    }
+}
+
+/// 世界主義是從民族主義發生出來的，兩者缺一不可。
+pub const fn worldism_needs_nationalism() -> bool {
+    true
+}
+
+/// 中了頭彩而沒有丟竹槓：民族主義還在，中國仍可以得回那個頭彩。
+pub const fn strong_power_can_recover_the_prize(
+    lottery_won: bool,
+    canepole_thrown_away: bool,
+) -> bool {
+    lottery_won && !canepole_thrown_away
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -450,5 +484,37 @@ mod tests {
     #[test]
     fn the_chinese_disease_is_too_much_liberty() {
         assert_eq!(chinese_disease(), Disease::TooMuchFreedom);
+    }
+    #[test]
+    fn the_canepole_holds_the_tickets_basis_for_worldism() {
+        assert!(
+            Canepole {
+                has_ticket: true,
+                thrown_away: false
+            }
+            .holds_basis_for_worldism()
+        );
+        assert!(
+            !Canepole {
+                has_ticket: true,
+                thrown_away: true
+            }
+            .holds_basis_for_worldism()
+        );
+        assert!(
+            !Canepole {
+                has_ticket: false,
+                thrown_away: false
+            }
+            .holds_basis_for_worldism()
+        );
+    }
+
+    #[test]
+    fn a_won_prize_without_the_canepole_thrown_away_recovers_the_prize() {
+        assert!(strong_power_can_recover_the_prize(true, false));
+        assert!(!strong_power_can_recover_the_prize(true, true));
+        assert!(!strong_power_can_recover_the_prize(false, false));
+        assert!(worldism_needs_nationalism());
     }
 }

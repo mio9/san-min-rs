@@ -103,6 +103,33 @@ pub const fn social_problem_arises(machines_invented: bool) -> bool {
     machines_invented
 }
 
+// ============================================================ 四種社會經濟進化
+
+/// 歐美近年來之經濟進化可分作四種（民生主義第一講）。
+///
+/// 第一是社會與工業之改良；第二是運輸與交通事業收歸公有；第三是直接徵稅；
+/// 第四是分配之社會化。這四種都是用改良的方法進化出來的；
+/// 不是階級戰爭（馬克思以為），是由於社會上大多數的經濟利益相調和。
+#[derive(Copy, Clone, Debug, PartialEq, Eq)]
+pub enum Advance {
+    /// 社會與工業之改良：政府改良工人教育、保護衛生、改良工廠機器。
+    SocietyIndustry,
+    /// 運輸與交通事業收歸公有：電車、火車、輪船、郵政、電政皆由政府辦理。
+    Transport,
+    /// 直接徵稅：累進稅率，多征資本家的所得稅和遺產稅。
+    DirectTax,
+    /// 分配之社會化：消費合作社、市政府供貨（水電、麵包、牛奶、牛油等食物）。
+    Distribution,
+}
+
+/// 四種社會經濟進化的全體。
+pub const FOUR_ADVANCES: [Advance; 4] = [
+    Advance::SocietyIndustry,
+    Advance::Transport,
+    Advance::DirectTax,
+    Advance::Distribution,
+];
+
 // ============================================================== 稅負
 
 /// 稅率：「值百抽幾」，以值一百元的貨為本。
@@ -219,6 +246,9 @@ pub fn is_perfect(worn: &[Role]) -> bool {
 }
 
 /// 階級削平之後，「等差」一作用便廢。(民權發達故也)
+///
+/// 例外：大多數國家的陸海軍，仍用衣飾為等級之符號。(民生主義第四講）
+/// shortcut: 此函式只反映普羅大眾；完美之衣的定義仍不含等差。
 pub const fn rank_role_survives(classes_undone: bool) -> bool {
     !classes_undone
 }
@@ -355,5 +385,14 @@ mod tests {
     #[should_panic(expected = "未講之篇")]
     fn transit_is_unfinished_business() {
         let _ = remedy(Need::Transit);
+    }
+
+    #[test]
+    fn four_social_economic_advances_are_liberal_not_revolutionary() {
+        assert_eq!(FOUR_ADVANCES.len(), 4);
+        assert_eq!(FOUR_ADVANCES[0], Advance::SocietyIndustry);
+        assert_eq!(FOUR_ADVANCES[1], Advance::Transport);
+        assert_eq!(FOUR_ADVANCES[2], Advance::DirectTax);
+        assert_eq!(FOUR_ADVANCES[3], Advance::Distribution);
     }
 }

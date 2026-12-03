@@ -195,6 +195,38 @@ pub const fn role_of_natural_rights() -> Use {
     Use::Weapon
 }
 
+// ============================================================ 三種人
+
+/// 先知先覺 / 後知後覺 / 不知不覺（民權主義第1講）。
+#[derive(Copy, Clone, Debug, PartialEq, Eq)]
+pub enum Awakening {
+    /// 先知先覺（發明家）：絕頂聰明，凡見一件事便能想出許多道理。
+    Leading,
+    /// 後知後覺（宣傳家）：次一等聰明，自己不能創造發明，只能跟隨摹仿。
+    Aware,
+    /// 不知不覺（實行家）：更次的聰明，凡事雖有人指教他，他也不能知，只能去行。
+    Unconscious,
+}
+
+/// 三種人的全體。
+pub const THREE_AWAKENINGS: [Awakening; 3] =
+    [Awakening::Leading, Awakening::Aware, Awakening::Unconscious];
+
+/// 各自在政治運動中所負責的事:先知先覺是發起人，後知後覺是贊成人，不知不覺是實行者。
+/// 「世界上如果沒有先知先覺，便沒有發起人，沒有後知後覺便沒有贊成人，沒有不知不覺便沒有實行的人。」
+pub const fn arousal_role(a: Awakening) -> &'static str {
+    match a {
+        Awakening::Leading => "發起人",
+        Awakening::Aware => "贊成人",
+        Awakening::Unconscious => "實行者",
+    }
+}
+
+/// 天下事業的進步都是靠實行，所以世界上進步的責任都在第三種人的身上。
+pub const fn is_responsible_for_progress(a: Awakening) -> bool {
+    matches!(a, Awakening::Unconscious)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -305,5 +337,19 @@ mod tests {
         assert_eq!(true_equality(), Equality::Political);
         assert_ne!(true_equality(), Equality::Abstract);
         assert_eq!(role_of_natural_rights(), Use::Weapon);
+    }
+    #[test]
+    fn three_aroused_up_are_creator_supporter_executor() {
+        assert_eq!(THREE_AWAKENINGS.len(), 3);
+        assert_eq!(arousal_role(Awakening::Leading), "發起人");
+        assert_eq!(arousal_role(Awakening::Aware), "贊成人");
+        assert_eq!(arousal_role(Awakening::Unconscious), "實行者");
+    }
+
+    #[test]
+    fn progress_belongs_to_the_third_kind_of_man() {
+        assert!(is_responsible_for_progress(Awakening::Unconscious));
+        assert!(!is_responsible_for_progress(Awakening::Leading));
+        assert!(!is_responsible_for_progress(Awakening::Aware));
     }
 }

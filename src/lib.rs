@@ -10,7 +10,15 @@ pub mod minsheng;
 pub mod minzu;
 
 /// 四萬萬 —— 三民主義要圖其幸福的對象（民生主義第一講）。
+///
+/// 此數為滿清乾隆時候調查得來的：乾隆後無調查，孫文仍承認「將及二百年，還是四萬萬」。
+/// 博愛的口號是「圖四萬萬人幸福」，故此常數不變。（民權主義第二講）
 pub const FOUR_HUNDRED_MILLION: u32 = 400_000_000;
+
+/// 民生主義講稿的「目前」人口：三萬萬一千萬。（每年餓死千萬，民窮財盡。）
+///
+/// 與民族主義口號的「四萬萬」為同一口徑的不同歷史處理，兩者皆保留，不混用。
+pub const CURRENT_POPULATION: u32 = 310_000_000;
 
 // ================================================================ 主義
 
@@ -250,5 +258,13 @@ mod tests {
     fn kingly_way_makes_a_nation_and_hegemonic_way_makes_a_state() {
         assert_eq!(bind(Mandate::Kingly), Collective::Nation);
         assert_eq!(bind(Mandate::Hegemonic), Collective::State);
+    }
+
+    #[test]
+    fn the_two_population_figures_are_distinguished() {
+        let current = CURRENT_POPULATION;
+        let tribute = FOUR_HUNDRED_MILLION;
+        assert!(current < tribute);
+        assert_eq!(current, 310_000_000);
     }
 }
