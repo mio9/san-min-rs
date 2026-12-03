@@ -1,6 +1,9 @@
 # 三民主義
 
-孫文《三民主義》的 Rust 實現。這是一份以**類型與函數**表達義理的文件，不是全文：主義是一條只能按序走的類型鏈，民族的天然力有大小，政權與治權分屬兩方，民生主義的稅負是一道算式。每一條命題都配一個測試，所以「主義」二字在這種意義上可以 `cargo test`。
+孫文《三民主義》的 Rust 實現。這是一份以**類型與函數**表達義理的文件，來自於全文，但因性質有異必然會產生不同之處；
+主義是一條只能按序走的類型鏈，民族的天然力有大小，政權與治權分屬兩方，民生主義的稅負是一道算式。每一條命題都配一個測試，所以「主義」二字在這種意義上可以 `cargo test`。
+
+> https://www.threads.com/@mustang_yhl/post/DgZHwzjGFaM 孫中山相隔百年《三民主義》成功用RUST重寫
 
 ## 概覽
 
@@ -158,7 +161,7 @@ assert!(CURRENT_POPULATION < FOUR_HUNDRED_MILLION);
 
 ## 尚未實現
 
-民生主義只講完食與衣；住、行兩篇因商團叛亂與北伐中輟，書中無其說。這個缺口以 `unimplemented!` 表示，問它會 panic，不會得到一個編造的答案：
+民生主義只講完食與衣；住、行兩篇因商團叛亂與北伐中輟，書中無其說。此缺口以 `unimplemented!` 表示，問它會 panic，不會得到答案：
 
 ```rust,should_panic
 use san_min::minsheng::{remedy, Need};
@@ -167,7 +170,7 @@ remedy(Need::Shelter); // 住：民生主義未講之篇
 
 ## 測試
 
-`cargo test`：48 個單元測試＋5 個 doctest，`cargo clippy --all-targets` 無警告。本 README 的每個 `rust` 區塊本身即 doctest（`src/lib.rs` 以 `include_str!` 引入），改 API 而不改這份文件，測試會紅。
+`cargo test`：48 個單元測試＋5 個 doctest。本 README 的每個 `rust` 區塊本身即 doctest（`src/lib.rs` 以 `include_str!` 引入），改 API 而不改這份文件，測試會失敗。
 
 ```text
 unpenetrated_thought_raises_no_belief          natural_pressure_only_buys_a_century
